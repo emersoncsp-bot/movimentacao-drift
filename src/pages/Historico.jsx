@@ -245,26 +245,7 @@ export default function Historico({ onBack }) {
           </div>
         </div>
 
-        <div className="charts">
-          <div>
-            <div className="chart-head"><span className="chart-title">Por EC e ordem</span></div>
-            {dash.rows.length === 0 ? (
-              <div className="empty-state" style={{ padding: '20px' }}>Nenhuma utilização registrada.</div>
-            ) : (
-              dash.rows.map((r) => (
-                <div className="bar-row" key={r.ec}>
-                  <span className="bar-ec">{r.ec}</span>
-                  <div className="bar-track">
-                    {r.la > 0 && <div className="bar-seg la" style={{ width: `${(r.la / dash.max) * 100}%` }} title={`Laminação: ${r.la}`} />}
-                    {r.lq > 0 && <div className="bar-seg lq" style={{ width: `${(r.lq / dash.max) * 100}%` }} title={`Tratamento Térmico: ${r.lq}`} />}
-                    {r.outros > 0 && <div className="bar-seg outros" style={{ width: `${(r.outros / dash.max) * 100}%` }} title={`Outros: ${r.outros}`} />}
-                  </div>
-                  <span className="bar-total num">{r.total}</span>
-                </div>
-              ))
-            )}
-          </div>
-
+        <div className="charts" style={{ display: 'block' }}>
           <div>
             <div className="chart-head"><span className="chart-title">Por mês</span></div>
             {dash.meses.length === 0 ? (
@@ -301,8 +282,8 @@ export default function Historico({ onBack }) {
         </div>
         <div className="filters">
           <div className="field" style={{ margin: 0 }}>
-            <label>Código do drift</label>
-            <input value={fEc} onChange={(e) => setFEc(e.target.value)} placeholder="Ex.: 1001" />
+            <label>EC do drift</label>
+            <input value={fEc} onChange={(e) => setFEc(e.target.value)} placeholder="Ex.: EC-1001" />
           </div>
           <div className="field" style={{ margin: 0 }}>
             <label>Ordem de produção</label>
@@ -314,7 +295,7 @@ export default function Historico({ onBack }) {
           </div>
           <div className="field" style={{ margin: 0 }}>
             <label>Diâmetro do drift</label>
-            <input value={fDiametro} onChange={(e) => setFDiametro(e.target.value)} placeholder="Ex.: 220.45" />
+            <input value={fDiametro} onChange={(e) => setFDiametro(e.target.value)} placeholder="Ex.: 12.7" />
           </div>
         </div>
       </div>
