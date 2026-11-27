@@ -312,8 +312,9 @@ export default function Historico({ onBack }) {
             Exportar Excel
           </button>
         </div>
-        <table>
-          <thead>
+        <div style={{ maxHeight: '520px', overflowY: 'auto', overflowX: 'auto' }}>
+        <table style={{ borderCollapse: 'collapse', width: '100%' }}>
+          <thead style={{ position: 'sticky', top: 0, zIndex: 2 }}>
             <tr className="group-head">
               <th className="grp-ref" colSpan={4}>Referência</th>
               <th className="grp-saida" colSpan={5}>Saída</th>
@@ -406,6 +407,7 @@ export default function Historico({ onBack }) {
             })}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   )
